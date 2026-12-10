@@ -1,0 +1,93 @@
+name: Build Forex
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Siapkan kode
+        run: |
+          base64 -d <<'KODE' | tar xz
+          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
+          KODE
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForexNgab-apk
+          path: app/build/outputs/apk/debug/*.apk

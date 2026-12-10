@@ -1,0 +1,74 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Siapkan kode
+        run: |
+          base64 -d <<'KODE' | tar xz
+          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
+          FoizAFAAAA==
+          KODE
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EqualizerNgab-apk
+          path: app/build/outputs/apk/debug/*.apk
